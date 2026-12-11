@@ -164,7 +164,10 @@ func withCache(block litellm.Block, cache *litellm.CacheControl) (litellm.Block,
 }
 
 // toolSpecs are the tools as litellm declares them; litellm offers the
-// deferred ones once the history references them.
+// deferred ones once the history references them. They are declared
+// non-strict: calls are validated against Schema as written, so a vendor must
+// not rewrite it, as OpenAI Responses does by default when it makes every
+// property required.
 func toolSpecs(tools []Tool) []litellm.Tool {
 	if len(tools) == 0 {
 		return nil
@@ -175,7 +178,7 @@ func toolSpecs(tools []Tool) []litellm.Tool {
 		if err != nil {
 			panic("agentcore: tool " + t.Name + ": " + err.Error())
 		}
-		specs[i] = litellm.Tool{Name: t.Name, Description: t.Description, Parameters: schema, Deferred: t.Deferred}
+		specs[i] = litellm.Tool{Name: t.Name, Description: t.Description, Parameters: schema, Strict: new(false), Deferred: t.Deferred}
 	}
 	return specs
 }

@@ -141,7 +141,7 @@ weather := agentcore.NewTool("weather", "Current weather of a city",
 )
 ```
 
-- Arguments are validated against `Schema` before a call runs; the model reads what does not fit.
+- Arguments are validated against `Schema` before a call runs; the model reads what does not fit. Tools are declared non-strict, so vendors keep `Schema` as written instead of making every property required.
 - `Check` vets a call before it is approved and may return a preview for people, such as the diff `edit` and `write` return, found on `ToolCall.Preview`.
 - `Parallel` tools run their calls alongside the other parallel calls of their turn, up to `MaxToolConcurrency`; any other call runs alone.
 - `Deferred` tools are offered only once a tool reference in the history names them, as `tool_search` returns (see `tools.Defer`). Anthropic receives them all from the first call, marked `defer_loading`, so the tools of a conversation never change; see `litellm.Tool`.

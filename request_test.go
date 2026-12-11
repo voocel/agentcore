@@ -77,7 +77,7 @@ func TestBuildCall(t *testing.T) {
 	for _, tool := range req.OfferedTools() {
 		names = append(names, tool.Name)
 	}
-	if len(req.Tools) != 3 || !req.Tools[2].Deferred || !reflect.DeepEqual(names, []string{"read", "deploy"}) || string(req.Tools[0].Parameters) != `{"type":"object"}` {
+	if len(req.Tools) != 3 || !req.Tools[2].Deferred || !reflect.DeepEqual(names, []string{"read", "deploy"}) || string(req.Tools[0].Parameters) != `{"type":"object"}` || req.Tools[0].Strict == nil || *req.Tools[0].Strict {
 		t.Fatalf("tools = %v", req.Tools)
 	}
 	last := req.Messages[4].Blocks

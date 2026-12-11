@@ -141,7 +141,7 @@ weather := agentcore.NewTool("weather", "Current weather of a city",
 )
 ```
 
-- 调用前按 `Schema` 校验参数；不符合的地方会告诉模型。
+- 调用前按 `Schema` 校验参数；不符合的地方会告诉模型。工具声明为非严格模式，厂商照写下的 `Schema` 使用，不会把所有字段改成必填。
 - `Check` 在审批和执行前检查调用，并可返回给人看的预览，如 `edit` 和 `write` 返回的 diff，见 `ToolCall.Preview`。
 - `Parallel` 工具的调用与同一轮的其他并行调用一起运行，上限为 `MaxToolConcurrency`；其他调用单独运行。
 - `Deferred` 工具只在历史中有工具引用点名之后才提供给模型，`tool_search` 返回的就是这种引用（见 `tools.Defer`）。Anthropic 从第一次调用起就收到全部工具，延迟的标为 `defer_loading`，因此一次对话的工具列表始终不变；见 `litellm.Tool`。
